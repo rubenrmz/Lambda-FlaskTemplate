@@ -1,9 +1,9 @@
 #!/bin/bash
-
 EXPORT_DIR=~/lambda_exports
 
-# Limpiar empaquetado anterior
+# Limpiar TODO antes de empezar
 rm -rf package layer
+rm -f $EXPORT_DIR/layer.zip $EXPORT_DIR/deploy.zip
 
 # Crear carpetas
 mkdir -p package layer/python $EXPORT_DIR
@@ -25,13 +25,13 @@ find layer/python -type d -name "*.egg-info" -exec rm -rf {} + 2>/dev/null
 find package -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null
 find package -type f -name "*.pyc" -delete
 
-# Empaquetar layer (desde dentro de layer/)
+# Empaquetar layer
 cd layer && zip -r $EXPORT_DIR/layer.zip python --quiet
 
 # Empaquetar código
 cd ../package && zip -r $EXPORT_DIR/deploy.zip . --quiet
 
-# Limpiar
+# Limpiar carpetas temporales
 cd .. && rm -rf package layer
 
 echo "✓ layer.zip creado en $EXPORT_DIR"

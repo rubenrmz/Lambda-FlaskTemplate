@@ -5,11 +5,9 @@ from src.config.extensions import get_connection
 from src.middleware.key_auth import require_admin_key
 
 logger = logging.getLogger(__name__)
-
 health_bp = Blueprint('health', __name__)
 
 @health_bp.route('/health', methods=['GET'])
-@require_admin_key
 def health_check():
     """
     Endpoint para verificar el estado del servicio
@@ -22,7 +20,6 @@ def health_check():
     }), 200
 
 @health_bp.route('/health/db', methods=['GET'])
-@require_admin_key
 def database_health():
     """Healthcheck de base de datos"""
     try:
@@ -46,9 +43,7 @@ def database_health():
             'error': 'Ha ocurrido un error.'
         }), 503
 
-
 @health_bp.route('/health/db/data', methods=['GET'])
-@require_admin_key
 def database_health_table():
     """Healthcheck con datos de tabla"""
     try:

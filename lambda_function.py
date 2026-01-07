@@ -1,11 +1,15 @@
 # lambda_function.py
-import awsgi
+from apig_wsgi import make_lambda_handler
 
 app = None
+handler = None
 
 def lambda_handler(event, context):
-    global app
-    if app is None:
+    global app, handler
+    
+    if handler is None:
         from src import create_app
         app = create_app()
-    return awsgi.response(app, event, context)
+        handler = make_lambda_handler(app)
+    
+    return handler(event, context)
