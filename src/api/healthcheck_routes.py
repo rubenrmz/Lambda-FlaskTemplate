@@ -20,6 +20,7 @@ def health_check():
     }), 200
 
 @health_bp.route('/health/db', methods=['GET'])
+@require_admin_key
 def database_health():
     """Healthcheck de base de datos"""
     try:
@@ -35,27 +36,6 @@ def database_health():
             'success': True,
             'response_time_ms': round(query_time, 2),
             'version': version['VERSION()']
-        }), 200
-    except Exception as e:
-        logger.error('[healthcheck]: %s', str(e))
-        return jsonify({
-            'success': False,
-            'error': 'Ha ocurrido un error.'
-        }), 503
-
-@health_bp.route('/health/db/data', methods=['GET'])
-def database_health_table():
-    """Healthcheck con datos de tabla"""
-    try:
-        with get_connection() as conn:
-            cursor = conn.cursor()
-            cursor.execute('SELECT * FROM situacion_certificacion')
-            results = cursor.fetchall()
-            cursor.close()
-        
-        return jsonify({
-            'success': True,
-            'data': results
         }), 200
     except Exception as e:
         logger.error('[healthcheck]: %s', str(e))

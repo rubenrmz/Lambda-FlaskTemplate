@@ -30,11 +30,11 @@ class Config:
     # ===========================================
     # DATABASE
     # ===========================================
+    DB_HOST = _secrets.get('host') or os.getenv('DB_HOST', 'localhost')
     DB_USER = _secrets.get('username') or os.getenv('DB_USER', 'root')
     DB_PASSWORD = _secrets.get('password') or os.getenv('DB_PASSWORD', '')
-    DB_HOST = _secrets.get('host') or os.getenv('DB_HOST', 'localhost')
     DB_PORT = int(_secrets.get('port') or os.getenv('DB_PORT', '3306'))
-    DB_DATABASE = os.getenv('DB_DATABASE', 'test')
+    DB_DATABASE = _secrets.get('database') or os.getenv('DB_DATABASE', 'test')
 
     # ===========================================
     # LOGGING
