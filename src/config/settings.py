@@ -40,6 +40,11 @@ class Config:
     # LOGGING
     # ===========================================
     LOG_LEVEL = os.getenv('LOG_LEVEL', 'ERROR')
+    
+    # ===========================================
+    # CORS
+    # ===========================================
+    CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()] or ["https://mydomain.com"]
 
     # ===========================================
     # VALIDATION

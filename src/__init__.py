@@ -16,20 +16,21 @@ def create_app(config_class=Config):
     try:
         check_db_connection()
     except Exception as e:
-        print(f"Error de conexión a DB: {e}")
+        print(f"Error de DB en el inicio: {e}")
 
     setup_logging(app)
 
     # CORS
-    ALLOWED_ORIGINS = ["https://conacem.org.mx", "http://atum.conacem.test"]
     @app.after_request
     def add_cors_headers(response):
         origin = request.headers.get('Origin')
         
-        if origin in ALLOWED_ORIGINS:
+        if "*" in Config.CORS_ORIGINS:
+            response.headers['Access-Control-Allow-Origin'] = '*'
+        elif origin in Config.CORS_ORIGINS:
             response.headers['Access-Control-Allow-Origin'] = origin
         
-        response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
+        response.headers['Access-Control-Allow-Methods'] = 'GET, OPTIONS'
         response.headers['Access-Control-Allow-Headers'] = 'Content-Type'
         return response
 
@@ -38,11 +39,15 @@ def create_app(config_class=Config):
         response = jsonify({"error": "Internal Server Error", "message": str(e)})
         response.status_code = 500
         origin = request.headers.get('Origin')
-        if origin in ALLOWED_ORIGINS:
+        
+        if "*" in Config.CORS_ORIGINS:
+            response.headers['Access-Control-Allow-Origin'] = '*'
+        elif origin in Config.CORS_ORIGINS:
             response.headers['Access-Control-Allow-Origin'] = origin
+        
         return response
-    
+
     # Blueprints
-    app.register_blueprint(api_bp, url_prefix='/api')
+    app.register_blueprint(api_bp, url_prefix='/catalogos')
 
     return app

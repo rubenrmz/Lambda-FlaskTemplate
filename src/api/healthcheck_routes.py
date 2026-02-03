@@ -1,4 +1,4 @@
-# src/api/routes/routes.py
+# src/api/healthcheck_routes.py
 import time, logging
 from flask import Blueprint, jsonify
 from src.config.extensions import get_connection
